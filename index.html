@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ataur Rahman</title>
+<title>Anisa</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Ataur Rahman">
+<meta name="apple-mobile-web-app-title" content="Anisa">
 <meta name="theme-color" content="#17262e">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -68,7 +68,7 @@ li button{width:38px;height:40px;border:0;background:none;color:var(--mute);font
 </head>
 <body>
 <main>
-<h1>Ataur Rahman</h1>
+<h1>Anisa</h1>
 <div class="tabs"><button id="th" class="on">হিসাব</button><button id="tr">রিপোর্ট</button></div>
 
 <section id="vh">
@@ -106,7 +106,7 @@ li button{width:38px;height:40px;border:0;background:none;color:var(--mute);font
 <section class="bk"><h2>ব্যাকআপ</h2><p id="bs"></p>
 <div class="seg"><button type="button" id="bke">ড্রাইভে ব্যাকআপ</button><button type="button" id="bkr">ফিরিয়ে আনুন</button></div>
 <button type="button" id="bkd" class="cx">শুধু ফাইল হিসেবে নামান</button>
-<input type="file" id="bkf" accept=".json,application/json" class="hide"></section>
+<input type="file" id="bkf" accept=".json,.txt,application/json,text/plain" class="hide"></section>
 </main>
 <script>
 var KEY="hishab:v1",data=[],type="out",cat="p",editId=null,view="h",rmode="d";
@@ -190,11 +190,11 @@ var d=new Date(l),days=(Date.now()-d)/864e5;
 bsay("শেষ ব্যাকআপ: "+d.toLocaleDateString("bn-BD",{day:"numeric",month:"long",year:"numeric"})+(days>7?" — আবার ব্যাকআপ নিন।":""))}
 function bfile(){return{name:"hishab-backup-"+iso(new Date())+".json",txt:JSON.stringify({app:"hishab",v:1,exported:new Date().toISOString(),data:data})}}
 function bmark(m){try{localStorage.setItem("hishab:last",new Date().toISOString())}catch(e){}bstat();bsay(m+" "+$("bs").textContent)}
-function bdl(){var f=bfile(),a=document.createElement("a");a.href=URL.createObjectURL(new Blob([f.txt],{type:"application/json"}));a.download=f.name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},3000);bmark("ফাইল নামানো হয়েছে (Downloads ফোল্ডারে)।")}
+function bdl(m){var f=bfile(),a=document.createElement("a");a.href=URL.createObjectURL(new Blob([f.txt],{type:"application/json"}));a.download=f.name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},3000);bmark(m||"ফাইল নামানো হয়েছে (Downloads ফোল্ডারে)।")}
 $("bke").onclick=function(){var f=bfile();
-try{var file=new File([f.txt],f.name,{type:"application/json"});
-if(navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file],title:"হিসাবের ব্যাকআপ"}).then(function(){bmark("পাঠানো হয়েছে। Drive বেছে থাকলে সেখানে সেভ হয়েছে।")}).catch(function(e){if(e&&e.name!=="AbortError")bdl()});return}}catch(e){}
-bdl()};
+try{var file=new File([f.txt],f.name.replace(".json",".txt"),{type:"text/plain"});
+if(navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file],title:"হিসাবের ব্যাকআপ"}).then(function(){bmark("পাঠানো হয়েছে। Drive বেছে থাকলে সেখানে সেভ হয়েছে।")}).catch(function(e){if(e&&e.name!=="AbortError")bdl("শেয়ার করা গেল না, ফাইল নামানো হয়েছে। Files অ্যাপ থেকে Drive-এ পাঠান।")});return}}catch(e){}
+bdl("এই ফোনে সরাসরি Drive-এ পাঠানো যাচ্ছে না, ফাইল নামানো হয়েছে। Files অ্যাপ থেকে Drive-এ পাঠান।")};
 $("bkd").onclick=bdl;
 $("bkr").onclick=function(){$("bkf").click()};
 $("bkf").onchange=function(){var f=this.files[0];if(!f)return;var rd=new FileReader();
