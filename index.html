@@ -63,6 +63,9 @@ li button{width:38px;height:40px;border:0;background:none;color:var(--mute);font
 .cat{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:6px;font-size:.92rem}
 .cat small{opacity:.75}
 .hide{display:none}
+.tabs.t3{grid-template-columns:1fr 1fr 1fr}.tabs.t3 button{font-size:.88rem;padding:0 4px}
+.g2.hide{display:none}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:4px}.g2 label{font-size:.8rem;color:var(--mute)}.g2 input{margin:2px 0 8px}
 .bk{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-top:16px}.bk p{margin:0 0 10px;color:var(--mute);font-size:.9rem}.bk .seg button{border-width:1px}
 </style>
 </head>
@@ -76,11 +79,11 @@ li button{width:38px;height:40px;border:0;background:none;color:var(--mute);font
 <div class="sum"><h2>আজকের হিসাব</h2><div class="g3">
 <div><small>ক্যাশ ইন</small><b class="i" id="di"></b></div>
 <div><small>ক্যাশ আউট</small><b class="o" id="do"></b></div>
-<div><small>বাকি</small><b id="dn"></b></div></div></div>
+<div><small>অবশিষ্ট</small><b id="dn"></b></div></div></div>
 <div class="sum m"><h2 id="mt"></h2><div class="g3">
 <div><small>ক্যাশ ইন</small><b class="i" id="mi"></b></div>
 <div><small>ক্যাশ আউট</small><b class="o" id="mo"></b></div>
-<div><small>বাকি</small><b id="mn"></b></div></div></div>
+<div><small>অবশিষ্ট</small><b id="mn"></b></div></div></div>
 <form id="f">
 <div class="seg"><button type="button" id="bi" class="in">ক্যাশ ইন</button><button type="button" id="bo" class="out on">ক্যাশ আউট</button></div>
 <div class="seg c"><button type="button" id="cp" class="on">ব্যক্তিগত</button><button type="button" id="cb">ব্যবসায়িক</button></div>
@@ -93,14 +96,15 @@ li button{width:38px;height:40px;border:0;background:none;color:var(--mute);font
 </section>
 
 <section id="vr" class="hide">
-<div class="tabs"><button id="rd" class="on">দৈনিক রিপোর্ট</button><button id="rm">মাসিক রিপোর্ট</button></div>
-<div class="day"><button id="rp" aria-label="আগে">‹</button><b id="rl"></b><button id="rn" aria-label="পরে">›</button></div>
+<div class="tabs t3"><button id="rd" class="on">দৈনিক</button><button id="rm">মাসিক</button><button id="rs">অনুসন্ধান</button></div>
+<div id="rg" class="g2 hide"><label>শুরুর তারিখ<input type="date" id="rf"></label><label>শেষ তারিখ<input type="date" id="rtt"></label></div>
+<div class="day" id="rnav"><button id="rp" aria-label="আগে">‹</button><b id="rl"></b><button id="rn" aria-label="পরে">›</button></div>
 <div class="sum"><h2 id="rt"></h2><div class="g3">
 <div><small>ক্যাশ ইন</small><b class="i" id="ri"></b></div>
 <div><small>ক্যাশ আউট</small><b class="o" id="ro"></b></div>
-<div><small>বাকি</small><b id="rb"></b></div></div></div>
+<div><small>অবশিষ্ট</small><b id="rb"></b></div></div></div>
 <div class="sum m"><h2>ক্যাটাগরি অনুযায়ী</h2><div class="cat" id="rc"></div></div>
-<div class="rw rh"><span id="rh1"></span><span>ইন</span><span>আউট</span><span>বাকি</span></div>
+<div class="rw rh"><span id="rh1"></span><span>ইন</span><span>আউট</span><span>অবশিষ্ট</span></div>
 <div id="rr"></div>
 </section>
 <section class="bk"><h2>ব্যাকআপ</h2><p id="bs"></p>
@@ -156,15 +160,19 @@ li.appendChild(t);li.appendChild(a);li.appendChild(ed);li.appendChild(r);ls.appe
 function tab(v){view=v;$("th").className=v==="h"?"on":"";$("tr").className=v==="r"?"on":"";
 $("vh").className=v==="h"?"":"hide";$("vr").className=v==="r"?"":"hide";if(v==="r")rep();else draw()}
 $("th").onclick=function(){tab("h")};$("tr").onclick=function(){tab("r")};
-function rmodeSet(m){rmode=m;$("rd").className=m==="d"?"on":"";$("rm").className=m==="m"?"on":"";rep()}
-$("rd").onclick=function(){rmodeSet("d")};$("rm").onclick=function(){rmodeSet("m")};
+function rmodeSet(m){rmode=m;$("rd").className=m==="d"?"on":"";$("rm").className=m==="m"?"on":"";$("rs").className=m==="s"?"on":"";
+$("rg").className="g2"+(m==="s"?"":" hide");$("rnav").className="day"+(m==="s"?" hide":"");
+if(m==="s"&&!$("rf").value){var n=new Date();$("rf").value=iso(new Date(n.getFullYear(),n.getMonth(),1));$("rtt").value=iso(n)}
+rep()}
+$("rd").onclick=function(){rmodeSet("d")};$("rm").onclick=function(){rmodeSet("m")};$("rs").onclick=function(){rmodeSet("s")};$("rf").onchange=rep;$("rtt").onchange=rep;
 function rshift(n){var d=dt(rdate);if(rmode==="d")d.setMonth(d.getMonth()+n,1);else d.setFullYear(d.getFullYear()+n,0,1);rdate=iso(d);rep()}
 $("rp").onclick=function(){rshift(-1)};$("rn").onclick=function(){rshift(1)};
 function rep(){
-var d=dt(rdate),y=String(d.getFullYear()),p=rdate.slice(0,7),daily=rmode==="d";
-var list=data.filter(function(x){return x.date.slice(0,daily?7:4)===(daily?p:y)});
+var d=dt(rdate),y=String(d.getFullYear()),p=rdate.slice(0,7),sr=rmode==="s",daily=rmode!=="m";
+var a1=$("rf").value||"0000-01-01",a2=$("rtt").value||"9999-12-31";if(a1>a2){var tmp=a1;a1=a2;a2=tmp}
+var list=data.filter(function(x){return sr?(x.date>=a1&&x.date<=a2):x.date.slice(0,daily?7:4)===(daily?p:y)});
 $("rl").textContent=daily?d.toLocaleDateString("bn-BD",{month:"long",year:"numeric"}):d.toLocaleDateString("bn-BD",{year:"numeric"});
-$("rt").textContent=daily?"মাসের মোট":"বছরের মোট";
+$("rt").textContent=sr?"নির্বাচিত সময়ের মোট":daily?"মাসের মোট":"বছরের মোট";
 put("ri","ro","rb",tot(list));
 var c=$("rc");c.innerHTML="";
 c.appendChild(el("small","",""));c.appendChild(el("small","","ক্যাশ ইন"));c.appendChild(el("small","","ক্যাশ আউট"));
@@ -179,7 +187,7 @@ if(!ks.length){rr.appendChild(el("div","empty","এই সময়ে কোন
 ks.forEach(function(k){var t=tot(keys[k]),n=t[0]-t[1];
 var b=el("button","rw");b.type="button";
 var dd=daily?dt(k):dt(k+"-01");
-b.appendChild(el("span","",daily?dd.toLocaleDateString("bn-BD",{day:"numeric",month:"short"}):dd.toLocaleDateString("bn-BD",{month:"long"})));
+b.appendChild(el("span","",daily?dd.toLocaleDateString("bn-BD",sr?{day:"numeric",month:"short",year:"numeric"}:{day:"numeric",month:"short"}):dd.toLocaleDateString("bn-BD",{month:"long"})));
 b.appendChild(el("span","i",bn(t[0])));b.appendChild(el("span","o",bn(t[1])));b.appendChild(el("span",n<0?"o":"",bn(n)));
 b.onclick=function(){if(daily){sel=k}else{sel=k+"-01"}rdate=sel;resetForm();tab("h")};
 rr.appendChild(b)})}
