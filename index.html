@@ -72,6 +72,8 @@ li button{width:38px;height:40px;border:0;background:none;color:var(--mute);font
 .pi{flex:1;min-width:0}.pi b{display:block;font-size:1.1rem;overflow-wrap:anywhere}.pi small,.pi a{display:block;color:var(--mute);font-size:.9rem;overflow-wrap:anywhere}
 .pcard>button{width:40px;height:40px;border:0;background:none;color:var(--mute);font-size:1.1rem;flex:none}
 #qlist li{cursor:pointer}
+.ck{display:flex;align-items:center;gap:10px;margin:2px 0 4px;font-weight:600}.ck input{width:24px;height:24px;margin:0;flex:none}
+.hint{display:block;color:var(--mute);font-size:.82rem;margin-bottom:10px}
 .pi a.hide{display:none}
 .act{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
 .act button{height:52px;border:0;border-radius:14px;font:inherit;font-weight:800;color:#fff;font-size:1rem}
@@ -148,6 +150,8 @@ li button{width:38px;height:40px;border:0;background:none;color:var(--mute);font
 <input id="qxamt" type="number" inputmode="decimal" min="0" step="any" placeholder="টাকার পরিমাণ" required>
 <input id="qxnote" type="text" placeholder="কী বাবদ? (ঐচ্ছিক)">
 <input id="qxdate" type="date" required>
+<label class="ck"><input type="checkbox" id="qxinc">অন্তর্ভুক্ত করুন</label>
+<small class="hint">টিক দিলে ক্যাশ ইন/আউট ও অবশিষ্ট হিসাবে যোগ-বিয়োগ হবে। টিক না দিলে শুধু পার্টির হিসাবে থাকবে।</small>
 <button class="go" type="submit">সংরক্ষণ করুন</button>
 <button class="cx" id="qxc" type="button">বাতিল</button>
 </form>
@@ -192,8 +196,8 @@ draw();$("f").scrollIntoView({behavior:"smooth",block:"center"})}
 function draw(){
 var d=dt(sel);
 $("dl").textContent=(sel===iso(new Date())?"আজ, ":"")+d.toLocaleDateString("bn-BD",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
-var day=data.filter(function(x){return x.date===sel}).sort(function(a,b){return b.id-a.id});
-var mon=data.filter(function(x){return x.date.slice(0,7)===sel.slice(0,7)});
+var day=cash().filter(function(x){return x.date===sel}).sort(function(a,b){return b.id-a.id});
+var mon=cash().filter(function(x){return x.date.slice(0,7)===sel.slice(0,7)});
 $("mt").textContent=d.toLocaleDateString("bn-BD",{month:"long",year:"numeric"})+" মাসের হিসাব";
 put("di","do","dn",tot(day));put("mi","mo","mn",tot(mon));
 var ls=$("ls");ls.innerHTML="";
@@ -221,7 +225,7 @@ $("rp").onclick=function(){rshift(-1)};$("rn").onclick=function(){rshift(1)};
 function rep(){
 var d=dt(rdate),y=String(d.getFullYear()),p=rdate.slice(0,7),sr=rmode==="s",daily=rmode!=="m";
 var a1=$("rf").value||"0000-01-01",a2=$("rtt").value||"9999-12-31";if(a1>a2){var tmp=a1;a1=a2;a2=tmp}
-var list=data.filter(function(x){return sr?(x.date>=a1&&x.date<=a2):x.date.slice(0,daily?7:4)===(daily?p:y)});
+var list=cash().filter(function(x){return sr?(x.date>=a1&&x.date<=a2):x.date.slice(0,daily?7:4)===(daily?p:y)});
 $("rl").textContent=daily?d.toLocaleDateString("bn-BD",{month:"long",year:"numeric"}):d.toLocaleDateString("bn-BD",{year:"numeric"});
 $("rt").textContent=sr?"নির্বাচিত সময়ের মোট":daily?"মাসের মোট":"বছরের মোট";
 put("ri","ro","rb",tot(list));
@@ -242,6 +246,8 @@ b.appendChild(el("span","",daily?dd.toLocaleDateString("bn-BD",sr?{day:"numeric"
 b.appendChild(el("span","i",bn(t[0])));b.appendChild(el("span","o",bn(t[1])));b.appendChild(el("span",n<0?"o":"",bn(n)));
 b.onclick=function(){if(daily){sel=k}else{sel=k+"-01"}rdate=sel;resetForm();tab("h")};
 rr.appendChild(b)})}
+function inCash(x){return !(x.pid&&x.inc===false)}
+function cash(){return data.filter(inCash)}
 var PK="hishab:parties",parties=[],qv="l",qid=null,qtype="in",qcat="b",qedit=null,qpe=null;
 try{parties=JSON.parse(localStorage.getItem(PK)||"[]")||[]}catch(e){parties=[]}
 function psave(){try{localStorage.setItem(PK,JSON.stringify(parties))}catch(e){}}
@@ -273,7 +279,7 @@ var l=data.filter(function(x){return x.pid===qid}).sort(function(a,b){return b.d
 if(!l.length)ul.appendChild(el("li","empty","এখনো কোনো লেনদেন নেই।"));
 l.forEach(function(x){var li=el("li",x.id===qedit?"ed":"");
 var t=el("div","t");t.appendChild(el("b","",x.note||(x.type==="in"?"টাকা নেওয়া":"টাকা দেওয়া")));
-t.appendChild(el("small","",dt(x.date).toLocaleDateString("bn-BD",{day:"numeric",month:"short",year:"numeric"})+" · "+(x.type==="in"?"টাকা নেওয়া":"টাকা দেওয়া")+" · "+(x.cat==="b"?"ব্যবসায়িক":"ব্যক্তিগত")));
+t.appendChild(el("small","",dt(x.date).toLocaleDateString("bn-BD",{day:"numeric",month:"short",year:"numeric"})+" · "+(x.type==="in"?"টাকা নেওয়া":"টাকা দেওয়া")+" · "+(x.cat==="b"?"ব্যবসায়িক":"ব্যক্তিগত")+" · "+(x.inc===false?"আলাদা হিসাব":"অবশিষ্টে যুক্ত")));
 var a=el("span","a "+(x.type==="in"?"i":"o"),(x.type==="in"?"+":"−")+bn(x.amt));
 var ed=el("button","","✎");ed.setAttribute("aria-label","সম্পাদনা");ed.onclick=function(){qxopen(x.type,x)};
 var r=el("button","","✕");r.setAttribute("aria-label","মুছে ফেলুন");
@@ -283,15 +289,16 @@ function setQcat(c){qcat=c;$("qcp").className=c==="p"?"on":"";$("qcb").className
 $("qcp").onclick=function(){setQcat("p")};$("qcb").onclick=function(){setQcat("b")};
 function qxopen(tp,x){qtype=tp;qedit=x?x.id:null;if(x)setQcat(x.cat==="p"?"p":"b");else setQcat(qcat);
 $("qx").className="";$("qxt").textContent=(tp==="in"?"টাকা নেওয়া":"টাকা দেওয়া")+(x?" (সম্পাদনা)":"");
-$("qxamt").value=x?x.amt:"";$("qxnote").value=x&&x.note?x.note:"";$("qxdate").value=x?x.date:iso(new Date());
+$("qxamt").value=x?x.amt:"";$("qxnote").value=x&&x.note?x.note:"";$("qxdate").value=x?x.date:iso(new Date());$("qxinc").checked=x?x.inc!==false:false;
 $("qx").scrollIntoView({behavior:"smooth",block:"center"})}
 function qxclose(){qedit=null;$("qx").className="hide"}
 $("qtin").onclick=function(){qxopen("in")};$("qtout").onclick=function(){qxopen("out")};
 $("qxc").onclick=function(){qxclose();pdraw()};
 $("qx").onsubmit=function(e){e.preventDefault();
 var amt=parseFloat($("qxamt").value),note=$("qxnote").value.trim(),date=$("qxdate").value||iso(new Date());
-if(qedit){data.forEach(function(x){if(x.id===qedit){x.type=qtype;x.cat=qcat;x.amt=amt;x.note=note;x.date=date}})}
-else data.push({id:Date.now(),type:qtype,cat:qcat,amt:amt,note:note,date:date,pid:qid});
+var inc=$("qxinc").checked;
+if(qedit){data.forEach(function(x){if(x.id===qedit){x.type=qtype;x.cat=qcat;x.amt=amt;x.note=note;x.date=date;x.inc=inc}})}
+else data.push({id:Date.now(),type:qtype,cat:qcat,amt:amt,note:note,date:date,pid:qid,inc:inc});
 save();qxclose();pdraw()};
 $("qadd").onclick=function(){qpe=null;$("qft").textContent="নতুন পার্টি";$("qname").value="";$("qphone").value="";$("qaddr").value="";qv="f";pdraw()};
 $("qedit").onclick=function(){var p=getP(qid);if(!p)return;qpe=p.id;$("qft").textContent="প্রোফাইল সম্পাদনা";$("qname").value=p.name;$("qphone").value=p.phone||"";$("qaddr").value=p.addr||"";qv="f";pdraw()};
@@ -303,8 +310,8 @@ if(qpe){var p=getP(qpe);if(p){p.name=n;p.phone=ph;p.addr=ad}qid=qpe}
 else{var q={id:Date.now(),name:n,phone:ph,addr:ad};parties.push(q);qid=q.id}
 qpe=null;psave();qv="p";pdraw()};
 $("qdel").onclick=function(){var b=this;
-if(b.dataset.s){data.forEach(function(x){if(x.pid===qid)delete x.pid});parties=parties.filter(function(p){return p.id!==qid});save();psave();b.dataset.s="";b.textContent="পার্টি মুছুন";qv="l";qid=null;pdraw()}
-else{b.dataset.s="1";b.textContent="নিশ্চিত? আবার চাপুন (লেনদেনগুলো হিসাবে থাকবে)";setTimeout(function(){b.dataset.s="";b.textContent="পার্টি মুছুন"},4000)}};
+if(b.dataset.s){data=data.filter(function(x){return !(x.pid===qid&&x.inc===false)});data.forEach(function(x){if(x.pid===qid)delete x.pid});parties=parties.filter(function(p){return p.id!==qid});save();psave();b.dataset.s="";b.textContent="পার্টি মুছুন";qv="l";qid=null;pdraw()}
+else{b.dataset.s="1";b.textContent="নিশ্চিত? আবার চাপুন (আলাদা হিসাবের লেনদেন মুছে যাবে)";setTimeout(function(){b.dataset.s="";b.textContent="পার্টি মুছুন"},4000)}};
 function bsay(m){$("bs").textContent=m}
 function bstat(){var l=null;try{l=localStorage.getItem("hishab:last")}catch(e){}
 if(!l){bsay("এখনো ব্যাকআপ নেওয়া হয়নি। নিয়মিত ব্যাকআপ নিন।");return}
