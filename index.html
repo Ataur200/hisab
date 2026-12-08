@@ -71,6 +71,19 @@ li button{width:38px;height:40px;border:0;background:none;color:var(--mute);font
 .av{width:52px;height:52px;border-radius:50%;background:var(--acc);color:var(--accInk);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.3rem;flex:none}
 .pi{flex:1;min-width:0}.pi b{display:block;font-size:1.1rem;overflow-wrap:anywhere}.pi small,.pi a{display:block;color:var(--mute);font-size:.9rem;overflow-wrap:anywhere}
 .pcard>button{width:40px;height:40px;border:0;background:none;color:var(--mute);font-size:1.1rem;flex:none}
+.tabs.t4{grid-template-columns:repeat(4,1fr)}.tabs.t4 button{font-size:.78rem;padding:0 2px}
+.dr{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:8px}
+.dr .dn{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px}
+.dr .dn b{overflow-wrap:anywhere}
+.d3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.d3 label{font-size:.78rem;color:var(--mute)}
+.d3 input{height:42px;margin:2px 0 0;padding:0 8px;text-align:center}
+.sold{font-size:.85rem;color:var(--mute)}.sold.bad{color:var(--out);font-weight:600}
+.srow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 0}
+.srow b{font-size:1.1rem}.srow input{width:140px;height:40px;margin:0;text-align:right}
+.srow.big{border-top:1px solid rgba(128,128,128,.4);margin-top:4px;padding-top:8px}.srow.big b{font-size:1.35rem}
+#vd .cx{margin-bottom:12px}
+#dpe.hide{display:none}
 #qlist li{cursor:pointer}
 .ck{display:flex;align-items:center;gap:10px;margin:2px 0 4px;font-weight:600}.ck input{width:24px;height:24px;margin:0;flex:none}
 .hint{display:block;color:var(--mute);font-size:.82rem;margin-bottom:10px}
@@ -87,7 +100,7 @@ li button{width:38px;height:40px;border:0;background:none;color:var(--mute);font
 <body>
 <main>
 <h1>Anisa</h1>
-<div class="tabs t3"><button id="th" class="on">হিসাব</button><button id="tr">রিপোর্ট</button><button id="tp">পার্টি</button></div>
+<div class="tabs t4"><button id="th" class="on">হিসাব</button><button id="tr">রিপোর্ট</button><button id="tp">পার্টি</button><button id="td">ডে সামারি</button></div>
 
 <section id="vh">
 <div class="day"><button id="pv" aria-label="আগের দিন">‹</button><b id="dl"></b><button id="nx" aria-label="পরের দিন">›</button></div>
@@ -160,6 +173,33 @@ li button{width:38px;height:40px;border:0;background:none;color:var(--mute);font
 <button class="dg" id="qdel" type="button">পার্টি মুছুন</button>
 </div>
 </section>
+<section id="vd" class="hide">
+<div class="day"><button id="dpv" type="button" aria-label="আগের দিন">‹</button><b id="ddl"></b><button id="dnx" type="button" aria-label="পরের দিন">›</button></div>
+<input id="dsr" type="search" placeholder="পণ্য খুঁজুন">
+<button class="cx" id="dfl" type="button" style="margin:0 0 10px">শুধু লেখা পণ্য দেখান: বন্ধ</button>
+<div id="dlist"></div>
+<div class="sum">
+<div class="srow"><span>মোট</span><b id="dtot"></b></div>
+<div class="srow"><span>রিটার্ন</span><input id="dret" type="number" inputmode="decimal" min="0" step="any" placeholder="০"></div>
+<div class="srow"><span>নেট সেলস</span><b id="dnet"></b></div>
+<div class="srow"><span>নগদ প্রাপ্ত</span><input id="dcash" type="number" inputmode="decimal" min="0" step="any" placeholder="০"></div>
+<div class="srow big"><span>অবশিষ্ট</span><b id="drem"></b></div>
+</div>
+<small class="hint">নগদ প্রাপ্ত টাকা হিসাব ট্যাবে ক্যাশ ইন (ব্যবসায়িক) হিসেবে নিজে থেকে যোগ হয়। বদলাতে হলে এখানেই বদলান।</small>
+<button class="cx" id="dpm" type="button">পণ্য তালিকা সম্পাদনা</button>
+<div id="dpe" class="hide">
+<form id="dpf"><h2 id="dpt">নতুন পণ্য</h2>
+<input id="dpn" type="text" placeholder="পণ্যের নাম" required>
+<input id="dpr" type="number" inputmode="decimal" min="0" step="any" placeholder="দর (প্রতি একক)" required>
+<button class="go" id="dpb" type="submit">যোগ করুন</button>
+<button class="cx hide" id="dpc" type="button">সম্পাদনা বাতিল</button></form>
+<ul id="dpl"></ul>
+</div>
+<h2 id="dmt"></h2>
+<div class="sum m"><b id="dms"></b></div>
+<ul id="dml"></ul>
+<button class="dg" id="ddel" type="button">এই দিনের ডে সামারি মুছুন</button>
+</section>
 <section class="bk"><h2>ব্যাকআপ</h2><p id="bs"></p>
 <div class="seg"><button type="button" id="bke">ড্রাইভে ব্যাকআপ</button><button type="button" id="bkr">ফিরিয়ে আনুন</button></div>
 <button type="button" id="bkd" class="cx">শুধু ফাইল হিসেবে নামান</button>
@@ -204,17 +244,17 @@ var ls=$("ls");ls.innerHTML="";
 if(!day.length){ls.appendChild(el("li","empty","এই দিনে কোনো হিসাব নেই। উপরে যোগ করুন।"));return}
 day.forEach(function(x){var li=el("li",x.id===editId?"ed":"");
 var t=el("div","t");t.appendChild(el("b","",x.note||(x.pid&&pname(x.pid))||(x.type==="in"?"ক্যাশ ইন":"ক্যাশ আউট")));
-t.appendChild(el("small","",(x.type==="in"?"ক্যাশ ইন":"ক্যাশ আউট")+" · "+(x.cat==="b"?"ব্যবসায়িক":"ব্যক্তিগত")+(x.pid&&pname(x.pid)?" · পার্টি: "+pname(x.pid):"")));
+t.appendChild(el("small","",(x.type==="in"?"ক্যাশ ইন":"ক্যাশ আউট")+" · "+(x.cat==="b"?"ব্যবসায়িক":"ব্যক্তিগত")+(x.pid&&pname(x.pid)?" · পার্টি: "+pname(x.pid):"")+(x.ds?" · ডে সামারি থেকে":"")));
 var a=el("span","a "+(x.type==="in"?"i":"o"),(x.type==="in"?"+":"−")+bn(x.amt));
 var ed=el("button","","✎");ed.setAttribute("aria-label","সম্পাদনা");ed.onclick=function(){startEdit(x)};
 var r=el("button","","✕");r.setAttribute("aria-label","মুছে ফেলুন");
 r.onclick=function(){if(r.dataset.s){data=data.filter(function(y){return y.id!==x.id});if(editId===x.id)resetForm();save();draw()}else{r.dataset.s="1";r.textContent="মুছবেন?";r.style.cssText="width:auto;padding:0 10px;color:#fff;background:#c0392f;border-radius:10px;font-size:.85rem";setTimeout(function(){r.dataset.s="";r.textContent="✕";r.style.cssText=""},3000)}};
-li.appendChild(t);li.appendChild(a);li.appendChild(ed);li.appendChild(r);ls.appendChild(li)})}
+li.appendChild(t);li.appendChild(a);if(!x.ds){li.appendChild(ed);li.appendChild(r)}ls.appendChild(li)})}
 function tab(v){view=v;$("th").className=v==="h"?"on":"";$("tr").className=v==="r"?"on":"";
-$("tp").className=v==="p"?"on":"";
-$("vh").className=v==="h"?"":"hide";$("vr").className=v==="r"?"":"hide";$("vp").className=v==="p"?"":"hide";
-if(v==="r")rep();else if(v==="p")pdraw();else draw()}
-$("th").onclick=function(){tab("h")};$("tr").onclick=function(){tab("r")};$("tp").onclick=function(){tab("p")};
+$("tp").className=v==="p"?"on":"";$("td").className=v==="d"?"on":"";
+$("vh").className=v==="h"?"":"hide";$("vr").className=v==="r"?"":"hide";$("vp").className=v==="p"?"":"hide";$("vd").className=v==="d"?"":"hide";
+if(v==="r")rep();else if(v==="p")pdraw();else if(v==="d")ddraw();else draw()}
+$("th").onclick=function(){tab("h")};$("tr").onclick=function(){tab("r")};$("tp").onclick=function(){tab("p")};$("td").onclick=function(){tab("d")};
 function rmodeSet(m){rmode=m;$("rd").className=m==="d"?"on":"";$("rm").className=m==="m"?"on":"";$("rs").className=m==="s"?"on":"";
 $("rg").className="g2"+(m==="s"?"":" hide");$("rnav").className="day"+(m==="s"?" hide":"");
 if(m==="s"&&!$("rf").value){var n=new Date();$("rf").value=iso(new Date(n.getFullYear(),n.getMonth(),1));$("rtt").value=iso(n)}
@@ -312,12 +352,81 @@ qpe=null;psave();qv="p";pdraw()};
 $("qdel").onclick=function(){var b=this;
 if(b.dataset.s){data=data.filter(function(x){return !(x.pid===qid&&x.inc===false)});data.forEach(function(x){if(x.pid===qid)delete x.pid});parties=parties.filter(function(p){return p.id!==qid});save();psave();b.dataset.s="";b.textContent="পার্টি মুছুন";qv="l";qid=null;pdraw()}
 else{b.dataset.s="1";b.textContent="নিশ্চিত? আবার চাপুন (আলাদা হিসাবের লেনদেন মুছে যাবে)";setTimeout(function(){b.dataset.s="";b.textContent="পার্টি মুছুন"},4000)}};
+var DPK="hishab:products",DDK="hishab:days",products=[],days={},dsel=iso(new Date()),pedit=null,dref={},dq="",dfill=false;
+try{products=JSON.parse(localStorage.getItem(DPK)||"[]")||[]}catch(e){products=[]}
+try{days=JSON.parse(localStorage.getItem(DDK)||"{}")||{}}catch(e){days={}}
+function dsave(){try{localStorage.setItem(DPK,JSON.stringify(products));localStorage.setItem(DDK,JSON.stringify(days))}catch(e){}}
+function dsync(k){var dd=days[k],c=dd?dnum(dd.cash):0,first=null;
+data=data.filter(function(x){if(x.ds&&x.date===k){if(first||c<=0)return false;first=x}return true});
+if(c>0){if(first)first.amt=c;else data.push({id:Date.now()+Math.floor(Math.random()*1000),type:"in",cat:"b",amt:c,note:"ডে সামারি: নগদ প্রাপ্ত",date:k,ds:true})}}
+function dnum(v){var n=parseFloat(v);return isFinite(n)?n:0}
+function wd(k){return days[k]||(days[k]={rows:{},ret:"",cash:""})}
+function drows(k){var rows=(days[k]&&days[k].rows)||{},out=[],seen={};
+products.forEach(function(p){var id=String(p.id),r=rows[id];seen[id]=1;out.push({id:id,name:p.name,q:r?r.q:"",r:r?r.r:"",d:(r&&r.d!==undefined)?r.d:p.rate})});
+Object.keys(rows).forEach(function(id){if(!seen[id]){var r=rows[id];out.push({id:id,name:r.n||"পণ্য",q:r.q,r:r.r,d:r.d})}});
+return out}
+function dsum(k){var s=0;drows(k).forEach(function(x){s+=(dnum(x.q)-dnum(x.r))*dnum(x.d)});
+var dd=days[k],ret=dd?dnum(dd.ret):0,cash=dd?dnum(dd.cash):0;return{total:s,ret:ret,net:s-ret,cash:cash,rem:s-ret-cash}}
+function dshift(n){var d=dt(dsel);d.setDate(d.getDate()+n);dsel=iso(d);ddraw()}
+$("dsr").oninput=function(){dq=this.value.trim().toLowerCase();ddraw()};
+$("dfl").onclick=function(){dfill=!dfill;this.textContent="শুধু লেখা পণ্য দেখান: "+(dfill?"চালু":"বন্ধ");ddraw()};
+$("dpv").onclick=function(){dshift(-1)};$("dnx").onclick=function(){dshift(1)};
+function dseed(){var L=[["১৫ গ্রাম চা পাতা",96],["৫০ গ্রাম চা পাতা",276],["২০০ ম্যাংগো",15],["৮০ মি.লি. তেল",26],["২০০ মি.লি. তেল",60],["চকলেট",30],["বাদাম",30],["কুলফি",30],["ম্যাংগো মিল্ক",30],["ওয়েফার",150],["তেতুল চাটনি",48],["প্রাণ লাচ্ছি",17],["লাবান",25],["মাঠা",25],["সস",190],["স্পেশাল টোস্ট",40],["অ্যাকটিভ প্লাস",0]];
+L.forEach(function(x,i){products.push({id:Date.now()+i,name:x[0],rate:x[1]})});dsave();ddraw()}
+function ddraw(){
+$("ddl").textContent=(dsel===iso(new Date())?"আজ, ":"")+dt(dsel).toLocaleDateString("bn-BD",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+var box=$("dlist");box.innerHTML="";dref={};var rows=drows(dsel);
+if(!rows.length){box.appendChild(el("div","empty","কোনো পণ্য নেই। নিচে পণ্য তালিকা সম্পাদনা চেপে পণ্য যোগ করুন।"));
+var sb=el("button","go","ছবির তালিকা থেকে ১৭টি পণ্য যোগ করুন");sb.type="button";sb.style.marginBottom="12px";sb.onclick=dseed;box.appendChild(sb)}
+var shown=0;rows.forEach(function(x){if(dq&&x.name.toLowerCase().indexOf(dq)<0)return;if(dfill&&(x.q===""||x.q===undefined||x.q===null)&&(x.r===""||x.r===undefined||x.r===null))return;shown++;var c=el("div","dr"),h=el("div","dn");h.appendChild(el("b","",x.name));var amt=el("span","a","");h.appendChild(amt);c.appendChild(h);
+var g=el("div","d3");
+[["q","পরিমাণ"],["r","ফেরত"],["d","দর"]].forEach(function(f){var lb=el("label","",f[1]),i=el("input");
+i.type="number";i.inputMode="decimal";i.min="0";i.step="any";i.placeholder="০";i.value=(x[f[0]]===undefined||x[f[0]]===null)?"":x[f[0]];
+i.oninput=function(){var dd=wd(dsel),r=dd.rows[x.id];if(!r){r=dd.rows[x.id]={n:x.name,q:"",r:"",d:x.d}}r[f[0]]=this.value;dsave();dcalc()};
+lb.appendChild(i);g.appendChild(lb)});
+c.appendChild(g);var sold=el("div","sold","");c.appendChild(sold);box.appendChild(c);dref[x.id]={amt:amt,sold:sold}});
+if(rows.length&&!shown)box.appendChild(el("div","empty","মিলছে এমন কোনো পণ্য নেই।"));
+var dd=days[dsel];$("dret").value=dd&&dd.ret!==undefined?dd.ret:"";$("dcash").value=dd&&dd.cash!==undefined?dd.cash:"";
+dplist();dcalc()}
+function dcalc(){var t=0;drows(dsel).forEach(function(x){var s=dnum(x.q)-dnum(x.r),a=s*dnum(x.d),f=dref[x.id];t+=a;
+if(f){f.amt.textContent="৳ "+bn(a);f.sold.textContent=s<0?"ফেরত পরিমাণের চেয়ে বেশি!":"বিক্রি: "+bn(s);f.sold.className="sold"+(s<0?" bad":"")}});
+var dd=days[dsel],ret=dd?dnum(dd.ret):0,cash=dd?dnum(dd.cash):0,rem=t-ret-cash;
+$("dtot").textContent="৳ "+bn(t);$("dnet").textContent="৳ "+bn(t-ret);$("drem").textContent="৳ "+bn(rem);$("drem").className=rem<0?"o":"";
+dmonth()}
+$("dret").oninput=function(){wd(dsel).ret=this.value;dsave();dcalc()};
+$("dcash").oninput=function(){wd(dsel).cash=this.value;dsave();dsync(dsel);save();dcalc()};
+function dmonth(){var pf=dsel.slice(0,7),ks=Object.keys(days).filter(function(k){return k.slice(0,7)===pf}).sort().reverse(),ul=$("dml");ul.innerHTML="";var tn=0,tc=0,tr=0,used=0;
+ks.forEach(function(k){var s=dsum(k);if(!s.total&&!s.ret&&!s.cash)return;used++;tn+=s.net;tc+=s.cash;tr+=s.rem;
+var li=el("li",k===dsel?"ed":""),t=el("div","t");t.appendChild(el("b","",dt(k).toLocaleDateString("bn-BD",{day:"numeric",month:"long",weekday:"long"})));
+t.appendChild(el("small","","নেট সেলস ৳ "+bn(s.net)+" · নগদ ৳ "+bn(s.cash)));
+li.appendChild(t);li.appendChild(el("span","a "+(s.rem>0?"o":""),"অবশিষ্ট ৳ "+bn(s.rem)));li.style.cursor="pointer";
+li.onclick=function(){dsel=k;ddraw();window.scrollTo({top:0,behavior:"smooth"})};ul.appendChild(li)});
+$("dmt").textContent=dt(dsel).toLocaleDateString("bn-BD",{month:"long",year:"numeric"})+" মাসের ডে সামারি";
+$("dms").textContent="মোট নেট সেলস ৳ "+bn(tn)+" · নগদ ৳ "+bn(tc)+" · অবশিষ্ট ৳ "+bn(tr);
+if(!used)ul.appendChild(el("li","empty","এই মাসে কোনো ডে সামারি নেই।"))}
+$("ddel").onclick=function(){var b=this;if(b.dataset.s){delete days[dsel];dsync(dsel);save();dsave();b.dataset.s="";b.textContent="এই দিনের ডে সামারি মুছুন";ddraw()}
+else{b.dataset.s="1";b.textContent="নিশ্চিত? আবার চাপুন";setTimeout(function(){b.dataset.s="";b.textContent="এই দিনের ডে সামারি মুছুন"},3000)}};
+$("dpm").onclick=function(){var s=$("dpe");s.className=s.className==="hide"?"":"hide"};
+function pclose(){pedit=null;$("dpt").textContent="নতুন পণ্য";$("dpn").value="";$("dpr").value="";$("dpb").textContent="যোগ করুন";$("dpc").className="cx hide"}
+$("dpc").onclick=pclose;
+function dplist(){var ul=$("dpl");ul.innerHTML="";
+products.forEach(function(p){var li=el("li",p.id===pedit?"ed":""),t=el("div","t");t.appendChild(el("b","",p.name));t.appendChild(el("small","","দর ৳ "+bn(p.rate)));
+var ed=el("button","","✎");ed.setAttribute("aria-label","সম্পাদনা");
+ed.onclick=function(){pedit=p.id;$("dpt").textContent="পণ্য সম্পাদনা";$("dpn").value=p.name;$("dpr").value=p.rate;$("dpb").textContent="আপডেট করুন";$("dpc").className="cx";dplist();$("dpf").scrollIntoView({behavior:"smooth",block:"center"})};
+var r=el("button","","✕");r.setAttribute("aria-label","মুছে ফেলুন");
+r.onclick=function(){if(r.dataset.s){products=products.filter(function(y){return y.id!==p.id});if(pedit===p.id)pclose();dsave();ddraw()}
+else{r.dataset.s="1";r.textContent="মুছবেন?";r.style.cssText="width:auto;padding:0 10px;color:#fff;background:#c0392f;border-radius:10px;font-size:.85rem";setTimeout(function(){r.dataset.s="";r.textContent="✕";r.style.cssText=""},3000)}};
+li.appendChild(t);li.appendChild(ed);li.appendChild(r);ul.appendChild(li)})}
+$("dpf").onsubmit=function(e){e.preventDefault();var n=$("dpn").value.trim(),r=dnum($("dpr").value);if(!n)return;
+if(pedit){products.forEach(function(p){if(p.id===pedit){p.name=n;p.rate=r}})}else products.push({id:Date.now(),name:n,rate:r});
+pclose();dsave();ddraw()};
+Object.keys(days).forEach(dsync);save();
 function bsay(m){$("bs").textContent=m}
 function bstat(){var l=null;try{l=localStorage.getItem("hishab:last")}catch(e){}
 if(!l){bsay("এখনো ব্যাকআপ নেওয়া হয়নি। নিয়মিত ব্যাকআপ নিন।");return}
 var d=new Date(l),days=(Date.now()-d)/864e5;
 bsay("শেষ ব্যাকআপ: "+d.toLocaleDateString("bn-BD",{day:"numeric",month:"long",year:"numeric"})+(days>7?" — আবার ব্যাকআপ নিন।":""))}
-function bfile(){return{name:"hishab-backup-"+iso(new Date())+".json",txt:JSON.stringify({app:"hishab",v:1,exported:new Date().toISOString(),data:data,parties:parties})}}
+function bfile(){return{name:"hishab-backup-"+iso(new Date())+".json",txt:JSON.stringify({app:"hishab",v:1,exported:new Date().toISOString(),data:data,parties:parties,products:products,days:days})}}
 function bmark(m){try{localStorage.setItem("hishab:last",new Date().toISOString())}catch(e){}bstat();bsay(m+" "+$("bs").textContent)}
 function bdl(m){var f=bfile(),a=document.createElement("a");a.href=URL.createObjectURL(new Blob([f.txt],{type:"application/json"}));a.download=f.name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},3000);bmark(m||"ফাইল নামানো হয়েছে (Downloads ফোল্ডারে)।")}
 $("bke").onclick=function(){var f=bfile();
@@ -332,7 +441,9 @@ if(!Array.isArray(arr))throw 0;var have={};data.forEach(function(x){have[x.id]=1
 arr.forEach(function(x){if(x&&x.id&&x.date&&typeof x.amt==="number"&&(x.type==="in"||x.type==="out")&&!have[x.id]){data.push(x);have[x.id]=1;n++}});
 var pa=(!Array.isArray(o)&&Array.isArray(o.parties))?o.parties:[],hp={},pn=0;parties.forEach(function(p){hp[p.id]=1});
 pa.forEach(function(p){if(p&&p.id&&p.name&&!hp[p.id]){parties.push(p);hp[p.id]=1;pn++}});
-save();psave();draw();if(view==="r")rep();if(view==="p")pdraw();bsay(bn(n)+"টি হিসাব ও "+bn(pn)+"টি পার্টি ফিরিয়ে আনা হয়েছে।")}catch(e){bsay("ফাইলটি পড়া যায়নি। হিসাবের ব্যাকআপ ফাইল বেছে নিন।")}};
+var dn2=0;if(!Array.isArray(o)){var hpr={};products.forEach(function(p){hpr[p.id]=1});(Array.isArray(o.products)?o.products:[]).forEach(function(p){if(p&&p.id&&p.name&&!hpr[p.id]){products.push(p);hpr[p.id]=1}});
+if(o.days&&typeof o.days==="object")Object.keys(o.days).forEach(function(k){if(!days[k]&&o.days[k]&&o.days[k].rows){days[k]=o.days[k];dn2++}})}
+Object.keys(days).forEach(dsync);save();psave();dsave();draw();if(view==="r")rep();if(view==="p")pdraw();if(view==="d")ddraw();bsay(bn(n)+"টি হিসাব, "+bn(pn)+"টি পার্টি ও "+bn(dn2)+"টি ডে সামারি ফিরিয়ে আনা হয়েছে।")}catch(e){bsay("ফাইলটি পড়া যায়নি। হিসাবের ব্যাকআপ ফাইল বেছে নিন।")}};
 rd.readAsText(f);this.value=""};
 bstat();
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
